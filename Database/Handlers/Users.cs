@@ -48,7 +48,7 @@ public static class Users
             { Value = restartGameServers });
         command.Parameters.Add(new NpgsqlParameter("shutdownGameServers", NpgsqlDbType.Boolean)
             { Value = shutdownGameServers });
-        command.Parameters.Add(new NpgsqlParameter("timer", NpgsqlDbType.Boolean) { Value = modifyTimer });
+        command.Parameters.Add(new NpgsqlParameter("timers", NpgsqlDbType.Boolean) { Value = modifyTimer });
 
         try
         {
@@ -173,7 +173,7 @@ public static class Users
         
         if (modifyTimer is not null)
         {
-            query += " timer=@timer,";
+            query += " timers=@timer,";
             command.Parameters.Add(new NpgsqlParameter("timer", NpgsqlDbType.Boolean) { Value = modifyTimer });
         }
 
@@ -239,7 +239,7 @@ public static class Users
                 Banned = reader.GetBoolean(reader.GetOrdinal("banned")),
                 CanRestartGameServers = reader.GetBoolean(reader.GetOrdinal("restart_game_servers")),
                 CanShutdownGameServers = reader.GetBoolean(reader.GetOrdinal("shutdown_game_servers")),
-                Timer = reader.GetBoolean(reader.GetOrdinal("timer"))
+                Timer = reader.GetBoolean(reader.GetOrdinal("timers"))
             };
         }
 
